@@ -1,0 +1,6 @@
+{
+  "name": "BloxForge — 3D Oyun Stüdyosu ve Topluluk Platformu",
+  "description": "Roblox tarzı 3D oyun tasarlama, topluluk oylama ve geliştirme, sohbet, arkadaşlık, güvenli ticaret, geliştirici analizleri, bulut varlık yönetimi, şifreli yedekleme ve platformlar arası senkronizasyon platformu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

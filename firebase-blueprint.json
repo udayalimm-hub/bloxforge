@@ -1,0 +1,296 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Public creator profile, earned badges, and sync summary without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 48 },
+        "bio": { "type": "string", "maxLength": 280 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "level": { "type": "number" },
+        "xp": { "type": "number" },
+        "bloxCoins": { "type": "number" },
+        "badges": { "type": "array" },
+        "showcaseBadges": { "type": "array", "description": "Ordered list of up to 4 earned badge IDs displayed in Rozet Vitrini." },
+        "syncRevision": { "type": "number" },
+        "activePlatform": { "type": "string", "enum": ["Web", "PC Studio", "Mobil", "Konsol"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "level", "xp", "bloxCoins", "badges", "syncRevision", "activePlatform", "createdAt", "updatedAt"]
+    },
+    "UserPrivateVault": {
+      "title": "UserPrivateVault",
+      "description": "Private PII and encrypted backup key fingerprint accessible only by the owner.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "backupFingerprint": { "type": "string", "maxLength": 128 },
+        "linkedPlatforms": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Moderator/Admin capability marker document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["admin", "moderator"] },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "grantedAt"]
+    },
+    "GameProject": {
+      "title": "GameProject",
+      "description": "User-created 3D Roblox-style game world with scene blocks and community metrics.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "minLength": 2, "maxLength": 48 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "genre": { "type": "string", "enum": ["Obby", "Tycoon", "Arena", "Simülasyon", "Rol Yapma"] },
+        "visibility": { "type": "string", "enum": ["published", "draft", "quarantined"] },
+        "thumbnailUrl": { "type": "string", "maxLength": 500 },
+        "votesCount": { "type": "number" },
+        "playsCount": { "type": "number" },
+        "blocks": { "type": "array" },
+        "version": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "creatorId", "creatorName", "title", "description", "genre", "visibility", "votesCount", "playsCount", "blocks", "version", "createdAt", "updatedAt"]
+    },
+    "GameVote": {
+      "title": "GameVote",
+      "description": "Single vote record per user per game to prevent duplicate voting.",
+      "type": "object",
+      "properties": {
+        "gameId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "voterId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rating": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["gameId", "voterId", "rating", "createdAt"]
+    },
+    "ImprovementProposal": {
+      "title": "ImprovementProposal",
+      "description": "Community-submitted feature or level improvement proposal for a game.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gameId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 48 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "details": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "status": { "type": "string", "enum": ["open", "accepted", "rejected"] },
+        "upvotes": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "gameId", "authorId", "authorName", "title", "details", "status", "upvotes", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "In-game or lobby chat message with moderation flag.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roomId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 48 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "isModerated": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "roomId", "senderId", "senderName", "text", "isModerated", "createdAt"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Friend request or active friendship link between two users.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterName": { "type": "string", "minLength": 2, "maxLength": 48 },
+        "recipientId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientName": { "type": "string", "minLength": 2, "maxLength": 48 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "requesterId", "requesterName", "recipientId", "recipientName", "status", "createdAt", "updatedAt"]
+    },
+    "TradeOffer": {
+      "title": "TradeOffer",
+      "description": "Secure two-party item and BloxPuan trade escrow record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 48 },
+        "receiverId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "receiverName": { "type": "string", "minLength": 2, "maxLength": 48 },
+        "offeredItemName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "offeredValue": { "type": "number" },
+        "requestedItemName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "requestedValue": { "type": "number" },
+        "senderConfirmed": { "type": "boolean" },
+        "receiverConfirmed": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "locked", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "senderId", "senderName", "receiverId", "receiverName", "offeredItemName", "offeredValue", "requestedItemName", "requestedValue", "senderConfirmed", "receiverConfirmed", "status", "createdAt", "updatedAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "Community safety report targeting a game, chat message, or trade.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["game", "chat", "trade", "user"] },
+        "targetId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 240 },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "resolutionNote": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "reporterId", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "CloudAsset": {
+      "title": "CloudAsset",
+      "description": "Deduplicated, LOD-compressed 3D cloud asset for cost reduction.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "assetType": { "type": "string", "enum": ["mesh", "texture", "audio", "prefab"] },
+        "sha256Hash": { "type": "string", "minLength": 16, "maxLength": 64 },
+        "rawSizeKb": { "type": "number" },
+        "compressedSizeKb": { "type": "number" },
+        "compressionTier": { "type": "string", "enum": ["Ham", "Draco LOD-1", "Ultra Sıkıştırılmış"] },
+        "dedupRefs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "assetType", "sha256Hash", "rawSizeKb", "compressedSizeKb", "compressionTier", "dedupRefs", "createdAt", "updatedAt"]
+    },
+    "EncryptedBackup": {
+      "title": "EncryptedBackup",
+      "description": "Client-side AES-256-GCM encrypted user data snapshot.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "algorithm": { "type": "string", "enum": ["AES-256-GCM+PBKDF2"] },
+        "saltB64": { "type": "string", "maxLength": 128 },
+        "ivB64": { "type": "string", "maxLength": 64 },
+        "ciphertextB64": { "type": "string", "maxLength": 200000 },
+        "checksum": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "label", "algorithm", "saltB64", "ivB64", "ciphertextB64", "checksum", "createdAt"]
+    },
+    "SyncCheckpoint": {
+      "title": "SyncCheckpoint",
+      "description": "Cross-platform state checkpoint and revision tracking per device.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "platform": { "type": "string", "enum": ["Web", "PC Studio", "Mobil", "Konsol"] },
+        "revision": { "type": "number" },
+        "stateDigest": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["synced", "pending", "conflict"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "platform", "revision", "stateDigest", "status", "updatedAt"]
+    },
+    "GameScore": {
+      "title": "GameScore",
+      "description": "Personal best leaderboard score entry for a published 3D game.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gameId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "playerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "playerName": { "type": "string", "minLength": 2, "maxLength": 48 },
+        "score": { "type": "number" },
+        "crystalsCollected": { "type": "number" },
+        "clearTimeSec": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "gameId", "playerId", "playerName", "score", "crystalsCollected", "clearTimeSec", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users_public/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public profile, badges, and active platform metadata."
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivateVault" },
+      "description": "Owner-only PII and encrypted backup fingerprint."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin and moderator role registry."
+    },
+    "/games/{gameId}": {
+      "schema": { "$ref": "#/entities/GameProject" },
+      "description": "Published and draft 3D games created by users."
+    },
+    "/games/{gameId}/votes/{voterId}": {
+      "schema": { "$ref": "#/entities/GameVote" },
+      "description": "Per-user vote records ensuring single vote per game."
+    },
+    "/games/{gameId}/proposals/{proposalId}": {
+      "schema": { "$ref": "#/entities/ImprovementProposal" },
+      "description": "Community improvement proposals for a game."
+    },
+    "/games/{gameId}/scores/{playerId}": {
+      "schema": { "$ref": "#/entities/GameScore" },
+      "description": "Highest scores per player for a published game leaderboard."
+    },
+    "/chat_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "In-game and lobby chat messages."
+    },
+    "/friendships/{friendshipId}": {
+      "schema": { "$ref": "#/entities/Friendship" },
+      "description": "Friend requests and active friendships."
+    },
+    "/trades/{tradeId}": {
+      "schema": { "$ref": "#/entities/TradeOffer" },
+      "description": "Two-party trade escrow offers."
+    },
+    "/moderation_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Content moderation and safety reports."
+    },
+    "/cloud_assets/{assetId}": {
+      "schema": { "$ref": "#/entities/CloudAsset" },
+      "description": "Deduplicated and compressed 3D cloud assets."
+    },
+    "/encrypted_backups/{backupId}": {
+      "schema": { "$ref": "#/entities/EncryptedBackup" },
+      "description": "AES-256-GCM encrypted user backups."
+    },
+    "/sync_checkpoints/{checkpointId}": {
+      "schema": { "$ref": "#/entities/SyncCheckpoint" },
+      "description": "Cross-platform device sync checkpoints."
+    }
+  }
+}
